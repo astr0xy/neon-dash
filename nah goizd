@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Neon Dash</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="game" aria-label="Neon Dash Spiel"></canvas>
+
+  <main id="lobby" class="panel">
+    <header class="logo-row">
+      <div>
+        <p class="eyebrow">NEON ARCADE</p>
+        <h1>NEON <span>DASH</span></h1>
+      </div>
+      <button id="soundBtn" class="icon-btn" aria-label="Ton umschalten">♪</button>
+    </header>
+
+    <section>
+      <div class="section-head">
+        <h2>Level auswählen</h2>
+        <strong id="completedCount">0/6</strong>
+      </div>
+      <div id="levelGrid" class="level-grid"></div>
+    </section>
+
+    <section class="customize">
+      <h2>Neon Farbe</h2>
+      <div id="colorGrid" class="color-grid"></div>
+    </section>
+  </main>
+
+  <div id="hud">
+    <button id="backBtn">← Lobby</button>
+    <div class="progress"><span id="progressBar"></span></div>
+    <strong id="progressText">0%</strong>
+  </div>
+
+  <div id="result" class="panel result hidden">
+    <p class="eyebrow" id="resultLabel">LEVEL GESCHAFFT</p>
+    <h2 id="resultTitle">Neon Start</h2>
+    <strong id="resultPercent">100%</strong>
+    <div class="actions">
+      <button id="retryBtn">Nochmal</button>
+      <button id="nextBtn" class="primary">Weiter</button>
+      <button id="lobbyBtn">Lobby</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
