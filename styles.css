@@ -1,0 +1,39 @@
+:root { --neon: #63ff43; --ink: #090b14; }
+* { box-sizing: border-box; }
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; font-family: Impact, "Arial Black", system-ui, sans-serif; background: #080a12; color: white; }
+body { background: radial-gradient(circle at 50% 20%, #242b46 0, #101426 38%, #070911 100%); }
+#game { position: fixed; inset: 0; width: 100%; height: 100%; display: none; }
+.panel { position: relative; z-index: 5; }
+#lobby { width: min(920px, calc(100% - 32px)); margin: 24px auto; max-height: calc(100vh - 48px); overflow-y: auto; padding: 28px; border: 4px solid rgba(255,255,255,.12); border-radius: 24px; background: linear-gradient(145deg, rgba(20,25,49,.96), rgba(8,10,20,.96)); box-shadow: 0 24px 80px #000a, inset 0 0 50px #6678ff12; }
+.logo-row, .section-head { display: flex; align-items: center; justify-content: space-between; }
+.logo-row h1 { margin: 0; font-size: clamp(38px, 8vw, 72px); letter-spacing: 3px; text-shadow: 5px 5px 0 #111, 0 0 20px var(--neon); }
+.logo-row h1 span { color: var(--neon); }
+.eyebrow { margin: 0 0 4px; color: #98a2c7; letter-spacing: 5px; font: 700 13px system-ui; }
+.icon-btn, #hud button, .actions button { border: 2px solid #ffffff30; color: white; background: #242943; box-shadow: inset 0 -5px 0 #101320; cursor: pointer; }
+.icon-btn { width: 52px; height: 52px; border-radius: 14px; font-size: 24px; }
+.section-head { margin: 24px 0 12px; }
+.section-head h2, .customize h2 { margin: 0; font-size: 24px; }
+.section-head strong { color: #b2bad8; }
+.level-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.level-card { position: relative; min-height: 150px; border: 3px solid #ffffff18; border-radius: 16px; overflow: hidden; background: var(--card); cursor: pointer; box-shadow: inset 0 -12px 24px #0008, 0 8px 20px #0005; transition: .15s transform, .15s filter; }
+.level-card:hover { transform: translateY(-4px); filter: brightness(1.15); }
+.level-card.locked { filter: saturate(.25) brightness(.6); }
+.level-card .number { position: absolute; left: 12px; top: 10px; font-size: 15px; }
+.level-card .name { position: absolute; left: 12px; right: 12px; bottom: 12px; font-size: 18px; text-shadow: 3px 3px 0 #000; }
+.level-card .best { position: absolute; right: 10px; top: 9px; font: 700 12px system-ui; }
+.customize { margin-top: 26px; }
+.color-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; margin-top: 12px; }
+.color { aspect-ratio: 1; border: 3px solid #ffffff22; border-radius: 9px; background: var(--c); cursor: pointer; box-shadow: 0 5px 12px #0006; }
+.color.selected { outline: 3px solid white; transform: scale(.88); }
+#hud { display: none; position: fixed; z-index: 8; left: 18px; right: 18px; top: 18px; align-items: center; gap: 12px; }
+#hud button { height: 42px; border-radius: 10px; padding: 0 14px; }
+.progress { flex: 1; height: 14px; border: 2px solid #ffffff55; border-radius: 20px; background: #1115; overflow: hidden; }
+.progress span { display: block; width: 0; height: 100%; background: var(--neon); box-shadow: 0 0 18px var(--neon); }
+.result { position: fixed; z-index: 20; left: 50%; top: 50%; width: min(460px, calc(100% - 32px)); transform: translate(-50%, -50%); text-align: center; padding: 28px; border: 4px solid #ffffff20; border-radius: 20px; background: #101529f2; box-shadow: 0 30px 100px #000d; }
+.result h2 { margin: 6px 0 10px; font-size: 38px; }
+.result > strong { display: block; color: var(--neon); font-size: 52px; }
+.actions { display: flex; gap: 8px; justify-content: center; margin-top: 20px; }
+.actions button { min-height: 48px; border-radius: 10px; padding: 0 16px; font: 800 14px system-ui; }
+.actions .primary { background: var(--neon); color: #081007; }
+.hidden { display: none !important; }
+@media (max-width: 620px) { #lobby { margin: 10px auto; width: calc(100% - 20px); max-height: calc(100vh - 20px); padding: 18px; } .level-grid { grid-template-columns: repeat(2, 1fr); } .level-card { min-height: 125px; } .color-grid { grid-template-columns: repeat(8, 1fr); } }
